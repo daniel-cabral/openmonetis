@@ -530,12 +530,16 @@ export function ReconciliationReview({
 
 	// Conta criacoes de qualquer origem: o servidor recusa todo nome vazio, inclusive
 	// o de um casamento desfeito para "Criar lancamento novo".
-	const emptyNameCreationCount = decisions.filter(
-		(entry) =>
-			entry.decision.action === "create" && entry.decision.name.trim() === "",
-	).length;
+	const applyBlockOf = (entries: typeof decisions) =>
+		evaluateApplyBlock({
+			emptyNameCreationCount: entries.filter(
+				(entry) =>
+					entry.decision.action === "create" &&
+					entry.decision.name.trim() === "",
+			).length,
+		});
 
-	const applyBlock = evaluateApplyBlock({ emptyNameCreationCount });
+	const applyBlock = applyBlockOf(decisions);
 
 	const canApply =
 		!isApplying && !applyBlock.blocked && hasApplicableDecision(decisions);
@@ -1041,7 +1045,10 @@ export function ReconciliationReview({
 				onCreateAllAndApply={() => {
 					const next = bankOnlyWithSkippedAsCreate();
 					setBankOnlyState(next);
-					onApply(buildDecisions(next));
+					// Uma linha pulada pode guardar nome vazio de quando estava em Criar:
+					// sem aplicar, a barra mostra o bloqueio para o usuario corrigir.
+					const nextDecisions = buildDecisions(next);
+					if (!applyBlockOf(nextDecisions).blocked) onApply(nextDecisions);
 				}}
 			/>
 		</div>
