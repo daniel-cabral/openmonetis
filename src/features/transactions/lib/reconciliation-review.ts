@@ -480,3 +480,29 @@ export function resolveAmountUpdate(params: {
 		isDivided: false,
 	};
 }
+
+/**
+ * Diferenca em centavos entre o valor do arquivo e o previsto (alvo menos previsto).
+ * Positivo: app abaixo do arquivo. Negativo: app acima. Null sem valor do arquivo.
+ */
+export function projectionDifferenceCents(projection: {
+	projected: number;
+	target: number | null;
+}): number | null {
+	if (projection.target === null) return null;
+	return (
+		Math.round(projection.target * 100) - Math.round(projection.projected * 100)
+	);
+}
+
+/** Aplicar pede confirmacao: ha linhas so no banco puladas e a projecao nao bate. */
+export function shouldConfirmSkippedApply(params: {
+	skippedCount: number;
+	differenceCents: number | null;
+}): boolean {
+	return (
+		params.skippedCount > 0 &&
+		params.differenceCents !== null &&
+		params.differenceCents !== 0
+	);
+}

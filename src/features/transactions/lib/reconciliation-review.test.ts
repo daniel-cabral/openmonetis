@@ -18,9 +18,11 @@ import {
 	isInvoicePaymentLine,
 	linkPeriodForRow,
 	listLinkCandidates,
+	projectionDifferenceCents,
 	reclassifyPreviousInvoicePayments,
 	releaseFingerprintFor,
 	resolveAmountUpdate,
+	shouldConfirmSkippedApply,
 	summarizeReconciliationMatch,
 } from "./reconciliation-review";
 
@@ -743,5 +745,55 @@ describe("resolveAmountUpdate", () => {
 			transactionType: "expense",
 			isDivided: false,
 		});
+	});
+});
+
+describe("projectionDifferenceCents", () => {
+	it("e positivo quando o app esta abaixo do arquivo", () => {
+		expect(projectionDifferenceCents({ projected: 100, target: 150.5 })).toBe(
+			5050,
+		);
+	});
+
+	it("e negativo quando o app esta acima do arquivo", () => {
+		expect(
+			projectionDifferenceCents({ projected: 3902.63, target: 2699.62 }),
+		).toBe(-120301);
+	});
+
+	it("e zero quando bate, mesmo com ruido de ponto flutuante", () => {
+		expect(projectionDifferenceCents({ projected: 0.1 + 0.2, target: 0.3 })).toBe(
+			0,
+		);
+	});
+
+	it("e null sem valor do arquivo", () => {
+		expect(projectionDifferenceCents({ projected: 10, target: null })).toBeNull();
+	});
+});
+
+describe("shouldConfirmSkippedApply", () => {
+	it("confirma com linhas puladas e diferenca", () => {
+		expect(
+			shouldConfirmSkippedApply({ skippedCount: 9, differenceCents: -120301 }),
+		).toBe(true);
+	});
+
+	it("nao confirma quando a projecao bate", () => {
+		expect(
+			shouldConfirmSkippedApply({ skippedCount: 9, differenceCents: 0 }),
+		).toBe(false);
+	});
+
+	it("nao confirma sem linhas puladas", () => {
+		expect(
+			shouldConfirmSkippedApply({ skippedCount: 0, differenceCents: 500 }),
+		).toBe(false);
+	});
+
+	it("nao confirma sem valor do arquivo", () => {
+		expect(
+			shouldConfirmSkippedApply({ skippedCount: 3, differenceCents: null }),
+		).toBe(false);
 	});
 });
