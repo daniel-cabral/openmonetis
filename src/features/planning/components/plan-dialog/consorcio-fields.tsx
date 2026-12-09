@@ -2,13 +2,13 @@
 
 import { formatCents } from "@/features/planning/lib/cents";
 import { buildBidPreview } from "@/features/planning/lib/consorcio-preview";
-import { needsInstallmentMapping } from "@/features/planning/lib/installment-mapping";
 import type {
 	AmountRange,
 	BidPoint,
 	Period,
 	PriceIndex,
 } from "@/features/planning/lib/engine";
+import { needsInstallmentMapping } from "@/features/planning/lib/installment-mapping";
 import {
 	formToPlanInput,
 	type PlanFormValues,

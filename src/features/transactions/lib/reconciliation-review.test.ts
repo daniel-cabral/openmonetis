@@ -762,13 +762,15 @@ describe("projectionDifferenceCents", () => {
 	});
 
 	it("e zero quando bate, mesmo com ruido de ponto flutuante", () => {
-		expect(projectionDifferenceCents({ projected: 0.1 + 0.2, target: 0.3 })).toBe(
-			0,
-		);
+		expect(
+			projectionDifferenceCents({ projected: 0.1 + 0.2, target: 0.3 }),
+		).toBe(0);
 	});
 
 	it("e null sem valor do arquivo", () => {
-		expect(projectionDifferenceCents({ projected: 10, target: null })).toBeNull();
+		expect(
+			projectionDifferenceCents({ projected: 10, target: null }),
+		).toBeNull();
 	});
 });
 

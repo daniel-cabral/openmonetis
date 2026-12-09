@@ -10,13 +10,13 @@ import type {
 	BidPoint,
 	Cents,
 	ConsorcioFields,
-	PostBidMode,
 	Direction,
 	EnginePlan,
 	EnginePosition,
 	LiquidityKind,
 	MoneyBasis,
 	PlanLifecycle,
+	PostBidMode,
 	PriceIndex,
 } from "@/features/planning/lib/engine";
 import type { PlanningSettingsInput } from "@/features/planning/lib/schemas";
@@ -74,7 +74,9 @@ function toPlanFields(row: Plan): EnginePlan["fields"] {
 				pct: Number(row.embeddedBidPct),
 			},
 			monthlyInstallment:
-				row.monthlyInstallment === null ? null : toCents(row.monthlyInstallment),
+				row.monthlyInstallment === null
+					? null
+					: toCents(row.monthlyInstallment),
 			lastInstallmentMonth: row.lastInstallmentMonth,
 			postBidMode: (row.postBidMode ?? "reduce-installment") as PostBidMode,
 		};
