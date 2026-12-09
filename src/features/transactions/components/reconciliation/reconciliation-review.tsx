@@ -6,6 +6,7 @@ import {
 	type ApplyProjection,
 	ReconciliationApplyBar,
 } from "@/features/transactions/components/reconciliation/reconciliation-apply-bar";
+import { ReconciliationSkipConfirmDialog } from "@/features/transactions/components/reconciliation/reconciliation-skip-confirm-dialog";
 import {
 	CategorySelectContent,
 	PayerSelectContent,
@@ -33,9 +34,11 @@ import {
 	type LinkCandidate,
 	linkPeriodForRow,
 	listLinkCandidates,
+	projectionDifferenceCents,
 	type ReconciliationRowDecision,
 	releaseFingerprintFor,
 	resolveAmountUpdate,
+	shouldConfirmSkippedApply,
 } from "@/features/transactions/lib/reconciliation-review";
 import { getSubcategoryOptions } from "@/features/transactions/lib/subcategory-options";
 import { Badge } from "@/shared/components/ui/badge";
@@ -177,6 +180,7 @@ export function ReconciliationReview({
 			}
 		>
 	>({});
+	const [skipConfirmOpen, setSkipConfirmOpen] = useState(false);
 	const [ambiguousState, setAmbiguousState] = useState<
 		Record<
 			string,
@@ -213,11 +217,12 @@ export function ReconciliationReview({
 		fingerprint: string,
 		descriptor: string,
 		categoryRaw: string | null | undefined,
+		state = bankOnlyState,
 	) =>
 		// O padrao e nao escrever nada: com "create" como estado inicial, um
 		// clique em Aplicar sem revisar linha a linha criaria um lancamento para
 		// cada linha do arquivo que nao casou.
-		bankOnlyState[fingerprint] ?? {
+		state[fingerprint] ?? {
 			action: "skip" as BankOnlyAction,
 			...initialCreateFields(fingerprint, descriptor, categoryRaw),
 			reason: "",
@@ -257,21 +262,34 @@ export function ReconciliationReview({
 		);
 	};
 
-	const bankOnlyStateOf = (row: (typeof bankOnlyRows)[number]) =>
-		getBankOnly(row.fingerprint, row.row.description, row.row.categoryRaw);
+	const bankOnlyStateOf = (
+		row: (typeof bankOnlyRows)[number],
+		state = bankOnlyState,
+	) =>
+		getBankOnly(
+			row.fingerprint,
+			row.row.description,
+			row.row.categoryRaw,
+			state,
+		);
 
 	const hasBankOnlySkip = bankOnlyRows.some(
 		(row) => bankOnlyStateOf(row).action === "skip",
 	);
 
-	const markAllBankOnlyAsCreate = () => {
+	// Regra de "Criar todas": so as linhas em Pular mudam; as demais decisoes ficam.
+	const bankOnlyWithSkippedAsCreate = () => {
 		const next = { ...bankOnlyState };
 		for (const row of bankOnlyRows) {
 			const state = bankOnlyStateOf(row);
 			if (state.action === "skip")
 				next[row.fingerprint] = { ...state, action: "create" };
 		}
-		setBankOnlyState(next);
+		return next;
+	};
+
+	const markAllBankOnlyAsCreate = () => {
+		setBankOnlyState(bankOnlyWithSkippedAsCreate());
 	};
 
 	// Pool de vínculo manual: todos os candidatos trazidos do destino, filtrados
@@ -325,7 +343,7 @@ export function ReconciliationReview({
 			: undefined;
 	};
 
-	const decisions = (() => {
+	const buildDecisions = (bankOnly: typeof bankOnlyState) => {
 		const entries: {
 			fingerprint: string;
 			decision: ReconciliationRowDecision;
@@ -433,11 +451,7 @@ export function ReconciliationReview({
 		}
 
 		for (const row of bankOnlyRows) {
-			const state = getBankOnly(
-				row.fingerprint,
-				row.row.description,
-				row.row.categoryRaw,
-			);
+			const state = bankOnlyStateOf(row, bankOnly);
 			entries.push({
 				fingerprint: row.fingerprint,
 				decision:
@@ -510,7 +524,9 @@ export function ReconciliationReview({
 		}
 
 		return entries;
-	})();
+	};
+
+	const decisions = buildDecisions(bankOnlyState);
 
 	// Conta criacoes de qualquer origem: o servidor recusa todo nome vazio, inclusive
 	// o de um casamento desfeito para "Criar lancamento novo".
@@ -571,6 +587,26 @@ export function ReconciliationReview({
 			paidAfterEnd: [],
 		};
 	})();
+
+	const skippedBankOnlyRows = bankOnlyRows.filter(
+		(row) => bankOnlyStateOf(row).action === "skip",
+	);
+	const differenceCents = applyProjection.projection
+		? projectionDifferenceCents(applyProjection.projection)
+		: null;
+
+	const handleApply = () => {
+		if (
+			shouldConfirmSkippedApply({
+				skippedCount: skippedBankOnlyRows.length,
+				differenceCents,
+			})
+		) {
+			setSkipConfirmOpen(true);
+			return;
+		}
+		onApply(decisions);
+	};
 
 	const renderMatchedRow = (row: MatchedRow) => {
 		const app = appTransactionsById.get(row.transactionId);
@@ -988,7 +1024,25 @@ export function ReconciliationReview({
 				blockReason={applyBlock.blocked ? applyBlock.reason : null}
 				canApply={canApply}
 				isApplying={isApplying}
-				onApply={() => onApply(decisions)}
+				onApply={handleApply}
+			/>
+			<ReconciliationSkipConfirmDialog
+				open={skipConfirmOpen}
+				onOpenChange={setSkipConfirmOpen}
+				skippedRows={skippedBankOnlyRows.map((row) => ({
+					key: row.fingerprint,
+					date: shortDate(row.row.date),
+					description: row.row.description,
+					amount: signedAmount(row.row.amount, row.row.transactionType),
+				}))}
+				differenceCents={differenceCents ?? 0}
+				sourceLabel={destinationKind === "card" ? "fatura" : "extrato"}
+				onApplyAnyway={() => onApply(decisions)}
+				onCreateAllAndApply={() => {
+					const next = bankOnlyWithSkippedAsCreate();
+					setBankOnlyState(next);
+					onApply(buildDecisions(next));
+				}}
 			/>
 		</div>
 	);

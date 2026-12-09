@@ -5,9 +5,9 @@
 
 ## 2. Review wiring
 
-- [ ] 2.1 Refactor the `decisions` IIFE into `buildDecisions(bankOnly)` and extract the create-all rule shared with `markAllBankOnlyAsCreate`; verify `pnpm exec tsc --noEmit` and the existing reconciliation tests pass unchanged
-- [ ] 2.2 Create `reconciliation-skip-confirm-dialog.tsx` per design "UI decisions" (preview A); verify it renders the list, "e mais N" and the acima/abaixo text in the review
-- [ ] 2.3 Gate Apply in `reconciliation-review.tsx`: open the dialog when `shouldConfirmSkippedApply`, otherwise apply; wire "Voltar e revisar", "Aplicar mesmo assim" and "Criar todas e aplicar" (`setBankOnlyState(next)` + `onApply(buildDecisions(next))`); verify each spec scenario manually in a local review with the C6 statement in `.examples/`
+- [x] 2.1 Refactor the `decisions` IIFE into `buildDecisions(bankOnly)` and extract the create-all rule shared with `markAllBankOnlyAsCreate`; verify `pnpm exec tsc --noEmit` and the existing reconciliation tests pass unchanged
+- [x] 2.2 Create `reconciliation-skip-confirm-dialog.tsx` per design "UI decisions" (preview A); verify it renders the list, "e mais N" and the acima/abaixo text in the review
+- [x] 2.3 Gate Apply in `reconciliation-review.tsx`: open the dialog when `shouldConfirmSkippedApply`, otherwise apply; wire "Voltar e revisar", "Aplicar mesmo assim" and "Criar todas e aplicar" (`setBankOnlyState(next)` + `onApply(buildDecisions(next))`); verify each spec scenario manually in a local review with the C6 statement in `.examples/`
 
 ## 3. Release
 
