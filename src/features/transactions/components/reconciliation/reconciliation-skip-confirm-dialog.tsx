@@ -60,7 +60,8 @@ export function ReconciliationSkipConfirmDialog({
 					</AlertDialogTitle>
 					<AlertDialogDescription>
 						{count === 1 ? "Ela está" : "Elas estão"} em Pular. Depois de
-						aplicar, o saldo do app vai ficar{" "}
+						aplicar, o {sourceLabel === "fatura" ? "total" : "saldo"} do app vai
+						ficar{" "}
 						<b className="text-foreground">
 							{formatCurrency(Math.abs(differenceCents) / 100)}{" "}
 							{differenceCents < 0 ? "acima" : "abaixo"}
