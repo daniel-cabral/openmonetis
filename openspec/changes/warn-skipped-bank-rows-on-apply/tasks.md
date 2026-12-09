@@ -1,7 +1,7 @@
 ## 1. Gate logic
 
 - [x] 1.1 Add `projectionDifferenceCents` and `shouldConfirmSkippedApply` to `src/features/transactions/lib/reconciliation-review.ts`, with cases in `reconciliation-review.test.ts` for: skipped + difference (true), skipped + zero (false), no skipped + difference (false), null target (false), sign of the difference; verify with `pnpm exec vitest run src/features/transactions/lib/reconciliation-review.test.ts`
-- [ ] 1.2 Make `ReconciliationApplyBar` use `projectionDifferenceCents` for the Badge amount and `matches`; verify the bar still shows "Bate" / "Diferença de R$ X" in the review
+- [x] 1.2 Make `ReconciliationApplyBar` use `projectionDifferenceCents` for the Badge amount and `matches`; verify the bar still shows "Bate" / "Diferença de R$ X" in the review
 
 ## 2. Review wiring
 

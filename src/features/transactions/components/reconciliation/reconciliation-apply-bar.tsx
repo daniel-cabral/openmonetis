@@ -1,4 +1,5 @@
 import type { PaidAfterEnd } from "@/features/transactions/lib/reconciliation-projection";
+import { projectionDifferenceCents } from "@/features/transactions/lib/reconciliation-review";
 import { Badge } from "@/shared/components/ui/badge";
 import { Button } from "@/shared/components/ui/button";
 import {
@@ -39,11 +40,10 @@ export function ReconciliationApplyBar({
 	isApplying,
 	onApply,
 }: ReconciliationApplyBarProps) {
-	const matches =
-		projection !== null &&
-		projection.target !== null &&
-		Math.round(projection.projected * 100) ===
-			Math.round(projection.target * 100);
+	const differenceCents = projection
+		? projectionDifferenceCents(projection)
+		: null;
+	const matches = differenceCents === 0;
 
 	return (
 		<div className="bg-background/95 sticky bottom-0 flex flex-col gap-2 border-t py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-between">
@@ -56,12 +56,7 @@ export function ReconciliationApplyBar({
 							) : (
 								<Badge className="bg-warning text-warning-foreground">
 									Diferença de{" "}
-									{formatCurrency(
-										Math.abs(
-											Math.round(projection.target * 100) -
-												Math.round(projection.projected * 100),
-										) / 100,
-									)}
+									{formatCurrency(Math.abs(differenceCents ?? 0) / 100)}
 								</Badge>
 							))}
 						<span>
