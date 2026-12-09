@@ -11,4 +11,4 @@
 
 ## 3. Release
 
-- [ ] 3.1 Bump version in `package.json`, `CHANGELOG.md` (intro paragraph + Alterado) and README badge; run `pnpm exec tsc --noEmit`, `pnpm exec vitest run --maxWorkers=4` and `pnpm exec biome check --formatter-enabled=false .`, all green
+- [x] 3.1 Bump version in `package.json`, `CHANGELOG.md` (intro paragraph + Alterado) and README badge; run `pnpm exec tsc --noEmit`, `pnpm exec vitest run --maxWorkers=4` and `pnpm exec biome check --formatter-enabled=false .`, all green

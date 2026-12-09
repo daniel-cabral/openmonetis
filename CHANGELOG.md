@@ -28,6 +28,14 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 
 - Seletor de mês dentro de diálogos (planos do planejamento) ignorava cliques e fechava o diálogo ao trocar o ano: `@radix-ui/react-popover` fixado em 1.1.15 para usar a mesma camada de dismiss do diálogo
 
+## [2.18.1] - 2026-12-09
+
+Esta versão é um ajuste pequeno na conciliação: aplicar uma revisão deixando linhas "Só no banco" em "Pular" com o saldo diferente do arquivo não passa mais em silêncio, e o app pede uma confirmação antes de gravar.
+
+### Alterado
+
+- Aplicar uma conciliação com linhas "Só no banco" em "Pular" e valor previsto diferente do arquivo abre uma confirmação com as linhas que não serão criadas e a diferença resultante, com as opções "Voltar e revisar", "Aplicar mesmo assim" e "Criar todas e aplicar"
+
 ## [2.18.0] - 2026-11-23
 
 Esta versão move a configuração de IA para dentro do app: cada usuário conecta os próprios provedores em Ajustes, por chave de API ou pela assinatura do ChatGPT, e Insights e o planejador passam a usar somente essas credenciais. As chaves ficam criptografadas no servidor e nunca voltam para o navegador. Atenção para quem hospeda o app: as variáveis de ambiente de IA deixam de ser lidas, então é preciso cadastrar as chaves em Ajustes > IA depois de atualizar. A versão também afina os prompts do planejador e dos insights e corrige a simulação de propostas de aporte.
