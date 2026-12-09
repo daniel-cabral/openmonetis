@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Preview: aviso de linhas puladas no Aplicar</title>
+<link rel="stylesheet" href="file:///D:/Repos/daniel-cabral/openmonetis/.next/dev/static/chunks/src_app_globals_css_1igg3k2._.single.css">
+<style>
+  /* só moldura do preview, nada do app */
+  .frame { position: relative; min-height: 430px; border: 1px dashed #bbb; border-radius: 12px; overflow: hidden; }
+  .scrim { position: absolute; inset: 0; background: rgb(0 0 0 / .5); }
+  .dlg { position: absolute; left: 50%; top: 45%; transform: translate(-50%,-50%); width: min(32rem, calc(100% - 2rem)); }
+  .bar-wrap { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 1rem; }
+</style>
+</head>
+<body class="bg-background text-foreground antialiased" style="font-family: 'Bricolage Grotesque', system-ui, sans-serif; padding: 2rem; max-width: 980px; margin: 0 auto;">
+
+<h1 class="text-lg font-semibold">Aplicar com linhas puladas: 3 opções</h1>
+<p class="text-muted-foreground text-sm" style="margin-bottom:2rem">Cenário real de 09/12: 9 linhas "Só no banco" em Pular, diferença de R$ 1.203,01 contra o extrato.</p>
+
+<!-- ============ A ============ -->
+<h2 class="font-semibold" style="margin:1.5rem 0 .5rem">A. Modal com lista das linhas puladas + atalho "Criar todas e aplicar" (recomendada)</h2>
+<div class="frame bg-background">
+  <div class="bar-wrap">
+    <div class="bg-background/95 flex flex-col gap-2 border-t py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <span class="bg-warning text-warning-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium">Diferença de R$ 1.203,01</span>
+        <span>Saldo do app após aplicar: <b>R$ 3.902,63</b> · Saldo final do extrato (08/12): <b>R$ 2.699,62</b></span>
+      </div>
+      <button class="bg-primary text-primary-foreground rounded-md px-4 py-2 text-sm font-medium">Aplicar</button>
+    </div>
+  </div>
+  <div class="scrim"></div>
+  <div class="dlg bg-background grid gap-4 rounded-lg border p-6 shadow-lg">
+    <div class="flex flex-col gap-2 text-left">
+      <h3 class="text-lg font-semibold">9 linhas do extrato não serão criadas</h3>
+      <p class="text-muted-foreground text-sm">Elas estão em Pular. Depois de aplicar, o saldo do app vai ficar <b class="text-foreground">R$ 1.203,01 acima</b> do extrato.</p>
+    </div>
+    <ul class="flex flex-col gap-1 rounded-md border p-3 text-xs">
+      <li class="flex justify-between"><span>08/12 Pix enviado para ROBERT ALESSANDRO PEREIRA</span><span>-R$ 210,00</span></li>
+      <li class="flex justify-between"><span>05/12 Pix enviado para Hotmart</span><span>-R$ 114,00</span></li>
+      <li class="flex justify-between"><span>02/12 Pix enviado para VIVIANE ALVES DINIZ BRAGA</span><span>-R$ 43,00</span></li>
+      <li class="flex justify-between"><span>29/11 Pix enviado para TUNA PAGAMENTOS</span><span>-R$ 83,23</span></li>
+      <li class="flex justify-between"><span>28/11 Pix recebido de ROBSON JOSE MAIA</span><span>+R$ 210,00</span></li>
+      <li class="text-muted-foreground">e mais 4</li>
+    </ul>
+    <div class="flex flex-col-reverse gap-2 sm:flex-row">
+      <button class="flex-1 rounded-md border px-4 py-2 text-sm">Voltar e revisar</button>
+      <button class="flex-1 rounded-md border px-4 py-2 text-sm">Aplicar mesmo assim</button>
+      <button class="bg-primary text-primary-foreground flex-1 rounded-md px-4 py-2 text-sm font-medium">Criar todas e aplicar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ B ============ -->
+<h2 class="font-semibold" style="margin:2.5rem 0 .5rem">B. Modal simples (ConfirmActionDialog atual, só texto)</h2>
+<div class="frame bg-background" style="min-height:330px">
+  <div class="scrim"></div>
+  <div class="dlg bg-background grid gap-4 rounded-lg border p-6 shadow-lg">
+    <div class="flex flex-col gap-2 text-left">
+      <h3 class="text-lg font-semibold">Aplicar com 9 linhas puladas?</h3>
+      <p class="text-muted-foreground text-sm">9 linhas do extrato não serão criadas e o saldo do app vai ficar R$ 1.203,01 diferente do extrato.</p>
+    </div>
+    <div class="flex flex-col-reverse gap-2 sm:flex-row">
+      <button class="flex-1 rounded-md border px-4 py-2 text-sm">Voltar e revisar</button>
+      <button class="bg-primary text-primary-foreground flex-1 rounded-md px-4 py-2 text-sm font-medium">Aplicar mesmo assim</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ C ============ -->
+<h2 class="font-semibold" style="margin:2.5rem 0 .5rem">C. Sem modal: confirmação em dois cliques na própria barra</h2>
+<div class="frame bg-background" style="min-height:140px">
+  <div class="bar-wrap">
+    <div class="bg-background/95 flex flex-col gap-2 border-t py-3 sm:flex-row sm:items-center sm:justify-between">
+      <div class="flex flex-wrap items-center gap-2 text-sm">
+        <span class="bg-warning text-warning-foreground inline-flex items-center rounded-md px-2 py-0.5 text-xs font-medium">Diferença de R$ 1.203,01</span>
+        <span>Saldo do app após aplicar: <b>R$ 3.902,63</b> · Saldo final do extrato (08/12): <b>R$ 2.699,62</b></span>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-3">
+        <span class="text-warning text-sm">9 linhas em Pular não serão criadas</span>
+        <button class="rounded-md border px-4 py-2 text-sm">Cancelar</button>
+        <button class="bg-destructive rounded-md px-4 py-2 text-sm font-medium" style="color:white">Confirmar mesmo assim</button>
+      </div>
+    </div>
+  </div>
+</div>
+<p class="text-muted-foreground text-xs" style="margin-top:.5rem">O primeiro clique em Aplicar troca o botão por este estado; o segundo aplica.</p>
+
+</body>
+</html>

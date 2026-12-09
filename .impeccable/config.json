@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "openspec/changes/warn-skipped-bank-rows-on-apply/previews/apply-skip-warning.html"
+        ],
+        "createdAt": "2026-12-09T14:06:18.240Z",
+        "reason": "Claude triage: preview scaffolding (dashed .frame wrappers and page headings around mock dialogs); the dialog itself uses the app's AlertDialog classes"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "openspec/changes/warn-skipped-bank-rows-on-apply/previews/apply-skip-warning.html"
+        ],
+        "createdAt": "2026-12-09T14:06:18.314Z",
+        "reason": "Claude triage: preview scaffolding (dashed .frame wrappers and page headings around mock dialogs); the dialog itself uses the app's AlertDialog classes"
+      },
+      {
+        "rule": "flat-type-hierarchy",
+        "value": "*",
+        "files": [
+          "openspec/changes/warn-skipped-bank-rows-on-apply/previews/apply-skip-warning.html"
+        ],
+        "createdAt": "2026-12-09T14:06:18.596Z",
+        "reason": "Claude triage: preview scaffolding (dashed .frame wrappers and page headings around mock dialogs); the dialog itself uses the app's AlertDialog classes"
+      }
+    ]
+  }
+}
