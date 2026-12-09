@@ -5,7 +5,9 @@ Todas as mudanças notáveis deste projeto serão documentadas neste arquivo.
 O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/),
 e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
-## [Não lançado]
+## [2.19.0] - 2026-12-09
+
+Esta versão amplia o planejador com cenários hipotéticos, calculadora financeira, entradas e saídas avulsas e parcelas de consórcio na projeção, e ajusta as regras dele para trabalhar só com números das ferramentas e perguntar o dado que falta em vez de recusar. Na conciliação, aplicar uma revisão deixando linhas "Só no banco" em "Pular" com o saldo diferente do arquivo não passa mais em silêncio: o app pede uma confirmação antes de gravar.
 
 ### Adicionado
 
@@ -23,18 +25,11 @@ e este projeto adere ao [Versionamento Semântico](https://semver.org/lang/pt-BR
 - Regras do planejador: números do plano só das ferramentas e qualquer outra conta via `finance_calc`; pergunta o dado faltante (no máximo 2 perguntas) em vez de recusar, declara as premissas, separa projeção do plano de cálculo fora da projeção e pode oferecer ajuste via proposta; glossário de `marginPp` corrigido
 - Limite de passos de ferramentas do planejador sobe de 8 para 12
 - Política de busca na web: indicador externo (IPCA projetado, Selic, mercado de consórcio) pode ser premissa de cenário, citando fonte e data, sem ser gravado sem confirmação
+- Aplicar uma conciliação com linhas "Só no banco" em "Pular" e valor previsto diferente do arquivo abre uma confirmação com as linhas que não serão criadas e a diferença resultante, com as opções "Voltar e revisar", "Aplicar mesmo assim" e "Criar todas e aplicar"
 
 ### Corrigido
 
 - Seletor de mês dentro de diálogos (planos do planejamento) ignorava cliques e fechava o diálogo ao trocar o ano: `@radix-ui/react-popover` fixado em 1.1.15 para usar a mesma camada de dismiss do diálogo
-
-## [2.18.1] - 2026-12-09
-
-Esta versão é um ajuste pequeno na conciliação: aplicar uma revisão deixando linhas "Só no banco" em "Pular" com o saldo diferente do arquivo não passa mais em silêncio, e o app pede uma confirmação antes de gravar.
-
-### Alterado
-
-- Aplicar uma conciliação com linhas "Só no banco" em "Pular" e valor previsto diferente do arquivo abre uma confirmação com as linhas que não serão criadas e a diferença resultante, com as opções "Voltar e revisar", "Aplicar mesmo assim" e "Criar todas e aplicar"
 
 ## [2.18.0] - 2026-11-23
 
